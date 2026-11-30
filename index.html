@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Beauticians Are Cultural Engineers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a scholar's proposal set like a drafted plate set — formal, precise, generous air.
+   IDEA: the author's own drawing sheets: a blueprint for the archive, a coil for the year.
+   PICTURE: the patent blueprint of a pressing tool; later the residency coil, root to ends.
+   COLOUR and TYPE: blueprint blue + paper white; coil phases orange/green/pink/sky. Plex Mono titles, Source Serif body.
+   LAYOUT: hero plate, reading column with figures, blueprint three-column method sheet, coil beside twelve months. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#14161c);--ink:light-dark(#1b1d24,#e9e8e3);--mute:light-dark(#5a5d68,#a4a6ae);
+--rule:light-dark(#d9d6cd,#2c2f38);--bp:#1f4a96;--bp2:#183c7c;--bpline:rgba(255,255,255,.09);--bpink:#eef2fb;
+--lav:light-dark(#eeedf9,#1b1a2b);--lavcard:light-dark(#e2e0f6,#262541);--lavline:light-dark(rgba(80,70,170,.08),rgba(200,190,255,.06));
+--heat:#f39a1e;--chem:#3cbf8a;--fab:#f07fb0;--ver:#4aa3e8;--link:light-dark(#1f4a96,#9db8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--link)}
+h1,h2,h3,h4{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.bp{background:var(--bp);color:var(--bpink);
+background-image:linear-gradient(var(--bpline) 1px,transparent 1px),linear-gradient(90deg,var(--bpline) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+.bp a{color:#fff}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,52px);color:#fff}
+.hero .sub{font:500 clamp(17px,1.7vw,21px)/1.35 "IBM Plex Sans",sans-serif;margin:16px 0 28px;color:#cfdaf3}
+.meta{font:14px/1.6 "IBM Plex Sans",sans-serif;color:#cfdaf3;border-top:1px solid rgba(255,255,255,.3);padding-top:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.meta b{font-weight:600;color:#fff}
+.plate{margin:0;border:1px solid rgba(255,255,255,.45);padding:10px;background:rgba(0,0,0,.08)}
+.plate img{display:block;width:100%;height:auto}
+.q{font-style:italic;font-size:clamp(19px,2vw,23px);line-height:1.4;color:#fff;margin:28px 0 0;font-family:"Source Serif 4",serif}
+/* nav */
+nav.scroll{position:relative;z-index:5;background:var(--bp2);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;font:500 14px "IBM Plex Sans",sans-serif}
+nav.scroll a{flex:none;color:#dfe7f8;text-decoration:none;padding:10px 12px;border-radius:4px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+/* proposal */
+.doc{max-width:720px;margin:0 auto}
+.doc h2{font-size:clamp(22px,2.6vw,28px);margin:56px 0 18px;color:var(--ink)}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:17px;margin:28px 0 8px}
+.doc p{margin:0 0 1.05em}
+sup a{font:600 11px "IBM Plex Sans",sans-serif;text-decoration:none;padding:0 2px}
+.figs{display:grid;gap:12px;margin:28px 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.figs.wide{margin-inline:clamp(-110px,-7vw,0px)}
+.figs button{all:unset;cursor:zoom-in;display:block;background:light-dark(#efece5,#1d2028);border:1px solid var(--rule);aspect-ratio:4/5;overflow:hidden}
+.figs button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.figs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.figs button:hover img{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.figs img{transition:none}}
+.cats{counter-reset:c;padding:0;list-style:none;margin:0 0 1em}
+.cats li{border-top:1px solid var(--rule);padding:14px 0 6px}
+.cats h3{margin:0 0 6px}
+.out{display:grid;gap:14px;margin:22px 0}
+.out div{border:1px solid var(--rule);border-left:4px solid var(--bp);padding:14px 18px;background:light-dark(#fff,#1a1c23)}
+.out div:nth-child(2){border-left-style:dashed}
+.out b{font-family:"IBM Plex Mono",monospace;font-size:14px;display:block;margin-bottom:4px}
+.notes{font-size:14.5px;line-height:1.55;color:var(--mute);border-top:1px solid var(--rule);margin-top:48px;padding-top:20px}
+.notes ol{padding-left:1.6em;margin:10px 0 0}.notes li{margin-bottom:8px}
+.notes a{overflow-wrap:anywhere}
+.notes h3{color:var(--ink)}
+/* page frame: the author's archival sewing-classroom border */
+.paper{background:#fff;padding:clamp(12px,3vw,40px) clamp(6px,2vw,32px)}
+.frame{max-width:1120px;margin:0 auto;background:#fff;color:#1b1d24;--ink:#1b1d24;--mute:#5a5d68;--rule:#d9d6cd;--link:#1f4a96;color-scheme:light;box-shadow:none}
+.frame>img{display:block;width:100%;height:auto}
+.framebody{display:grid;grid-template-columns:6.74% minmax(0,1fr)}
+.rail{background:#ced9f2 url(img/frame-rail.jpg) top/100% auto repeat-y}
+.framebody .doc{padding:clamp(28px,4vw,56px) clamp(16px,4vw,40px) 24px;max-width:800px;width:100%}
+.frame .figs button{background:#efece5}
+.frame .out div{background:#fff}
+.fg{margin:0}.fg>button.zoom{display:block;width:100%}.fg figcaption{font:600 12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:6px}
+.hcap{font:13px/1.45 "IBM Plex Sans",sans-serif;color:#cfdaf3;margin-top:8px}
+.figlist{list-style:none;padding-left:0!important}.figlist li{counter-increment:none}.figlist li::before{content:"Fig. " attr(value) ". ";font-weight:600;color:var(--ink)}
+.lof{margin-top:28px;overflow-wrap:anywhere}
+#lbc{color:#e8eaf0;font:14px/1.5 "IBM Plex Sans",sans-serif;padding:10px 16px 14px;max-width:900px;margin:0 auto}
+/* method sheet */
+.sheethead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end;margin-bottom:40px}
+.sheethead h2{font-size:clamp(32px,4.4vw,52px);color:#fff}
+.sheethead .kick{font:500 14px "IBM Plex Sans",sans-serif;color:#cfdaf3;margin-top:10px}
+.sheethead p{margin:0;font:16px/1.6 "IBM Plex Sans",sans-serif;color:#dfe7f8}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr);gap:clamp(18px,2.4vw,36px)}
+.colh{font:700 15px "IBM Plex Mono",monospace;color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:8px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.colh i{font-style:normal;width:24px;height:24px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.box{border:1px solid rgba(255,255,255,.55);padding:14px 16px;margin-bottom:14px;background:rgba(10,30,80,.25)}
+.box.dash{border-style:dashed}
+.box h4{font-size:13.5px;color:#fff;margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.box ul{margin:0;padding:0;list-style:none;font:13.5px/1.5 "IBM Plex Sans",sans-serif;color:#dfe7f8}
+.box li{padding:3px 0}
+.cn{font:500 12px "IBM Plex Mono",monospace;color:#a9bde6;white-space:nowrap}
+.tag{font:500 11.5px "IBM Plex Mono",monospace;border:1px solid #fff;padding:1px 6px;color:#fff}
+.tag.d{border-style:dashed}
+.box .qq{font:italic 15px/1.45 "Source Serif 4",serif;color:#fff;margin:0 0 8px}
+.box .m{font:500 11.5px/1.5 "IBM Plex Mono",monospace;color:#a9bde6;margin:0 0 6px}
+.box p{font:13.5px/1.55 "IBM Plex Sans",sans-serif;color:#dfe7f8;margin:0}
+.box.big h4{font-size:17px}
+.box.big p{font-size:14.5px}
+.eras{font:500 12px "IBM Plex Mono",monospace;color:#a9bde6;margin:-6px 0 14px}
+.loop{font:italic 15px "Source Serif 4",serif;color:#fff;margin:6px 0 0}
+.keyrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);margin-top:28px;align-items:start}
+.key dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font:13px/1.45 "IBM Plex Sans",sans-serif;color:#dfe7f8}
+.key dt{font:600 12.5px "IBM Plex Mono",monospace;color:#fff}
+.legend{font:12.5px/1.6 "IBM Plex Mono",monospace;color:#a9bde6}
+.btn{font:600 14px "IBM Plex Sans",sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;border-radius:3px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* coil */
+.lav{background:var(--lav);background-image:linear-gradient(var(--lavline) 1px,transparent 1px),linear-gradient(90deg,var(--lavline) 1px,transparent 1px);background-size:24px 24px}
+.lav h2{font-size:clamp(32px,4.4vw,52px);color:light-dark(#2a2470,#d8d4ff)}
+.lav .kick{font:500 14px "IBM Plex Sans",sans-serif;color:var(--mute);margin:10px 0 36px;max-width:60ch}
+.coilgrid{display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);gap:clamp(14px,2vw,28px)}
+.coilimg{grid-column:2;grid-row:1/span 6;align-self:start;position:relative}
+.coilimg img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+:root[data-theme=dark] .coilimg img{mix-blend-mode:normal;opacity:.9;border-radius:4px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .coilimg img{mix-blend-mode:normal;opacity:.9;border-radius:4px}}
+.mo{background:var(--lavcard);padding:16px 18px;border-radius:2px;font:14px/1.5 "IBM Plex Sans",sans-serif;align-self:start}
+.mo:nth-of-type(odd){grid-column:1}.mo:nth-of-type(even){grid-column:3}
+.mo h3{font-size:15px;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ph{font:500 11.5px "IBM Plex Mono",monospace;display:inline-flex;align-items:center;gap:6px}
+.ph::before{content:"";width:10px;height:10px;background:var(--c)}
+.mo dl{display:grid;grid-template-columns:4.6em 1fr;gap:6px 10px;margin:0}
+.mo dt{font:500 11px/1.9 "IBM Plex Mono",monospace;color:var(--mute)}
+.mo dd{margin:0}
+.pt{font:500 10.5px "IBM Plex Mono",monospace;border:1px solid var(--mute);padding:0 5px;margin-right:6px;white-space:nowrap}
+.mo .done{margin-top:10px;font:600 11.5px "IBM Plex Mono",monospace;color:#e0663f}
+.mo .done::before{content:"◆ "}
+.coilfoot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);margin-top:48px;font:14px/1.55 "IBM Plex Sans",sans-serif}
+.coilfoot h3{font-size:15px;margin-bottom:12px}
+.coilfoot ol{margin:0;padding-left:1.4em}.coilfoot li{margin-bottom:10px}
+.coilfoot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+.phases{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font:500 12px "IBM Plex Mono",monospace}
+.end{text-align:center;font:500 13px "IBM Plex Mono",monospace;color:var(--mute);margin-top:28px}
+.end i{display:block;font:italic 16px "Source Serif 4",serif;color:light-dark(#2a2470,#d8d4ff)}
+/* bibliography */
+.bib details{border-top:1px solid var(--rule);padding:14px 0}
+.bib summary{cursor:pointer;font:700 16px "IBM Plex Mono",monospace;min-height:32px}
+.bib ul{list-style:none;padding:0;margin:12px 0 0;font-size:15px}
+.bib a{overflow-wrap:anywhere}.cat{font:500 12px "IBM Plex Mono",monospace;white-space:nowrap}.box a.sl{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:2px}.box a.sl:hover{text-decoration-color:#fff}
+.bib li{padding-left:2em;text-indent:-2em;margin-bottom:8px;overflow-wrap:anywhere}
+footer{font:13px "IBM Plex Mono",monospace;color:#cfdaf3}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* lightbox */
+dialog{border:0;padding:0;max-width:min(96vw,1400px);max-height:94vh;background:#0c0f16}
+dialog::backdrop{background:rgba(6,10,20,.85)}
+dialog img{display:block;max-width:min(96vw,1400px);max-height:calc(94vh - 130px);width:auto;height:auto;margin:auto}
+dialog .bar{display:flex;justify-content:flex-end;padding:4px}
+dialog .btn{color:#fff;border:0}
+@media(max-width:900px){
+ .hero .wrap,.sheethead,.cols,.keyrow,.coilfoot{grid-template-columns:minmax(0,1fr)}
+ .coilgrid{grid-template-columns:80px minmax(0,1fr)}
+ .coilimg{grid-column:1}
+ .mo:nth-of-type(odd),.mo:nth-of-type(even){grid-column:2;margin-top:0}
+ .figs.wide{margin-inline:0}
+}
+@media(max-width:600px){body{font-size:16px}.coilgrid{grid-template-columns:54px minmax(0,1fr);gap:10px}.mo dl{grid-template-columns:minmax(0,1fr)}.mo dt{line-height:1.2;margin-top:4px}}
+</style>
+</head>
+<body>
+
+<header class="band bp hero">
+ <div class="wrap">
+  <div>
+   <h1>Black Beauticians Are Cultural Engineers</h1>
+   <p class="sub">Beauty Culture as a Technoscientific Archive</p>
+   <div class="meta">
+    <span>By</span><b>Katelin Ten/geya, independent researcher</b>
+    <span>For</span><span>Schomburg Center Scholars-in-Residence Program · project proposal, long-term</span>
+    <span>Dated</span><span>12/1/2026</span>
+   </div>
+   <p class="q">What is precision in a beautician’s hands?</p>
+  </div>
+  <figure class="plate"><button class="zoom" style="all:unset;cursor:zoom-in;display:block" data-src="img/001-001.jpg" data-cap="Fig. 1. Composite of patent drawings rendered as a blueprint: an American Beauty electric soldering iron; Walter Sammons’s pressing comb with thermometer (U.S. Patent 1,362,823, 1920); Marjorie S. Joyner’s permanent waving machine (U.S. Patent 1,693,515, 1928); and hair-weaving and extension patent drawings. Made by Katelin Ten." aria-label="Enlarge patent drawing"><img src="img/001-001.jpg" alt="Blueprint-style patent drawings of a heated hair-styling tool and a permanent-waving apparatus" width="1400" height="788"></button><figcaption class="hcap">Fig. 1. Composite of patent drawings rendered as a blueprint. Made by Katelin Ten.</figcaption></figure>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#study">Description of study</a><a href="#methods">Research methods</a><a href="#sources">Sources</a><a href="#program">Research program</a><a href="#significance">Significance</a><a href="#outcomes">Objectives</a><a href="#how-i-read-it">How I read it</a><a href="#timeline">Residency coil</a><a href="#bibliography">Bibliography</a>
+</nav>
+
+<main>
+<section class="paper">
+ <div class="frame">
+ <img src="img/frame-top.jpg" alt="Border: archival portraits of young Black women over blueprint garment patterns" width="1068" height="140">
+ <div class="framebody"><div class="rail" aria-hidden="true"></div>
+ <article class="doc">
+  <h2 id="study">Description of study</h2>
+  <p>What can Black beauty teach us about engineering? For over a century, beauticians made the beauty shop a site of technocultural innovation as applied scientists, inventors, and educators. If beauticians are engineers, what are they engineering: appearance, respectability, or race itself? This project asks how beauticians standardize and transmit technoscientific knowledge within and beyond the salon.</p>
+  <p>I begin with a comparative design history of the Marcel iron, a Parisian hair-waving tool of the 1870s that entered Black beauty culture alongside the pressing comb Madam C. J. Walker’s hair-care system popularized.<sup><a href="#n1" id="r1">1</a></sup> The American Electrical Heater Company, founded in 1894, sold its electric soldering iron as “American Beauty,” marketing technical exactness through aesthetic language.<sup><a href="#n2" id="r2">2</a></sup> One history moves into the salon, the other into electrical manufacturing, yet beauty belongs to both. What is precision in a beautician’s hands?</p>
+  <div class="figs wide">
+   <figure class="fg"><button class="zoom" data-src="img/002-005.jpg" data-cap="Fig. 4. “Comb Pressing,” chapter 16, “Hair Pressing,” p. 145, in Madam C. J. Walker Beauty Manual (Indianapolis: Madam C. J. Walker Manufacturing Co., ca. 1925–28). National Museum of African American History and Culture, 2013.153.1, gift of A’Lelia Bundles / Madam Walker Family Archives."><img src="img/002-005.jpg" alt="Open manual page, chapter on hair pressing, with an illustration of a pressing comb and a portrait" loading="lazy"></button><figcaption>Fig. 4</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/002-006.jpg" data-cap="Fig. 2. Hands pressing hair with a heated comb. Still from Hairdressing, British Pathé, 1948 (also cataloged on British Pathé’s Vintage Fashions channel as African Beauty in 1948: Women Straightening Their Hair). Courtesy of British Pathé."><img src="img/002-006.jpg" alt="Film still of hands using a heated iron on hair" loading="lazy"></button><figcaption>Fig. 2</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/002-007.jpg" data-cap="Fig. 3. “American Beauty Makes Perfect Soldered Connections for Sylvania Radio and Television Sets.” Advertisement, American Electrical Heater Company, Detroit, ca. late 1940s–1950s."><img src="img/002-007.jpg" alt="American Beauty soldering iron advertisement for Sylvania radio and television sets" loading="lazy"></button><figcaption>Fig. 3</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/003-012.jpg" data-cap="Fig. 7. “‘American Beauty’ Electric Soldering Iron.” Advertisement, American Electrical Heater Company, Detroit, ca. 1922–23."><img src="img/003-012.jpg" alt="American Beauty electric soldering iron package insert" loading="lazy"></button><figcaption>Fig. 7</figcaption></figure>
+  </div>
+  <p>At the Schomburg Center for Research in Black Culture, I will read across my corpus of 84 sources named the <em>Beauty Archive</em> and follow these questions across three technological eras, from heat styling at the onset of the electrical age through chemical relaxers in the mid-to-late twentieth century to contemporary sew-ins and lace front wigs. Each practice is an evolving engineering challenge: design hair that balances beauty and professionalism against the dual pressures of Eurocentric conformity and demands for an authentic Blackness. Building on Kobena Mercer’s argument in “Black Hair/Style Politics”, I demonstrate that a hairstyle can satisfy Eurocentric standards and still belong to a distinctly Black tradition of technical and aesthetic ingenuity. When onlookers mistake a hairstyle for a rejection of Blackness, they reveal expectations of legibility and authentication; what beauticians engineer is the interface through which others read race.<sup><a href="#n3" id="r3">3</a></sup></p>
+  <p>This project brings Black media studies into conversation by reframing hairstyling as an act of bodily augmentation that mediates how Black womanhood is read at first sight. Braiding posthumanist theory with scholarship on racial passing,<sup><a href="#n4" id="r4">4</a></sup> I ask how thermal tools, chemical formulations, and structural design extend and blur the body beyond the “natural” self, and what pressures that augmented body faces to signify racial authenticity.<sup><a href="#n5" id="r5">5</a></sup> Hair designs become technologies of racial performance, and hair controversies become anxieties over the instability of racial markers.<sup><a href="#n6" id="r6">6</a></sup></p>
+  <div class="figs">
+   <figure class="fg"><button class="zoom" data-src="img/003-011.jpg" data-cap="Fig. 5. “Cover Style: ‘The Cheek Curl,’” by Holly Goodson, Los Angeles. Beauty Trade, June 1963, 12–13."><img src="img/003-011.jpg" alt="Magazine spread of a bob hairstyle called The Cheek Curl" loading="lazy"></button><figcaption>Fig. 5</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/003-013.jpg" data-cap="Fig. 6. Lorna Simpson, Lyra night sky styled in NYC, 2020. Collage on paper, 17 15/16 × 13 11/16 in. © Lorna Simpson. Courtesy of the artist and Hauser &amp; Wirth."><img src="img/003-013.jpg" alt="Collage: archival portrait with hair replaced by blue ink pattern" loading="lazy"></button><figcaption>Fig. 6</figcaption></figure>
+  </div>
+  <p>Too often, public debates on hair discrimination and legislation like the CROWN Act reduce hair work to binaries: effacement or preservation, passing or self-fashioning, care or damage.<sup><a href="#n7" id="r7">7</a></sup> Yet, ongoing innovation in styling and fabrication continually outpaces and disrupts the very matrices of recognition used to police Black hair. This project shifts inquiry to the labor and mechanics of hairstyle production to investigate the structural logic of beauticians’ techniques and the material consequences of misreading that expertise.</p>
+
+  <h2 id="methods">Research methods</h2>
+  <p>Grounded in the interdisciplinarity of Black Study, this project weaves close reading, media archaeology, and scientific analysis to recover Black hairdressing engineering principles: I read sensory language and instructional verbs as design logic, set practitioners’ narratives against period discourse on propriety and authenticity, and reverse-engineer the materiality underlying each technique. These methods converge in “The Material Science of Black Beauty”, where, following Lorna Simpson’s collage practice,<sup><a href="#n8" id="r8">8</a></sup> I overlay archival photographs with technical annotations, diagrams, and hypertext as a mode of visual citation and employ critical fabulation for the atlas’s speculative reconstruction.<sup><a href="#n9" id="r9">9</a></sup></p>
+  <div class="figs">
+   <figure class="fg"><button class="zoom" data-src="img/004-017.jpg" data-cap="Fig. 8. Walter Sammons, “Comb,” U.S. Patent 1,362,823, filed April 9, 1920, issued December 21, 1920, figs. 1–4."><img src="img/004-017.jpg" alt="Patent drawing of a heated pressing comb, side and cross-section" loading="lazy"></button><figcaption>Fig. 8</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/004-018.jpg" data-cap="Fig. 10. Cornrows paired with an Afro by California’s “Soul Scissors” salon. Magazine clipping, ca. 1970s."><img src="img/004-018.jpg" alt="Magazine photograph of a cornrowed hairstyle with instructions" loading="lazy"></button><figcaption>Fig. 10</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/004-019.jpg" data-cap="Fig. 9. Beauty culture students at work with a marcel iron and a hood dryer, ca. 1930s. the Bordentown School, New Jersey."><img src="img/004-019.jpg" alt="Historic photograph of beauticians at work in a salon" loading="lazy"></button><figcaption>Fig. 9</figcaption></figure>
+  </div>
+  <p><a href="https://www.nypl.org/research/research-catalog/bib/b11676427" target="_blank" rel="noopener">Gertrude Thomas’s <em>Modern Textbook of Cosmetology</em></a> (1948) defines its subject as “the scientific fundamentals of beauty culture,” yet the library catalog classifies the volume under domestic arts (Sc 646-T). My methodology centers on such taxonomic discrepancies and offers the Beauty Archive a new reading practice: manuals, advertisements, and photographs become a record of Black women’s expertise in applied design, material science, and spatial problem-solving.</p>
+
+  <h2 id="sources">Sources at the Schomburg Center and NYPL, and plans for examining them</h2>
+  <p>My primary corpus, the Beauty Archive, comprises 84 records at the Schomburg Center that capture beauticians’ expertise in their own words alongside material representations, marketing, and interpretations of that work; organized into four categories:</p>
+  <ol class="cats">
+   <li><h3>1. Technical manuals</h3><p>Forty instructional texts illustrate the precise materials, tools, steps, and safety measures in salon practice. <a href="https://www.nypl.org/research/research-catalog/bib/b10010062" target="_blank" rel="noopener">Mrs. B. S. Lynk’s <em>A Complete Course in Hair Straightening and Beauty Culture</em></a> (1919), <a href="https://www.nypl.org/research/research-catalog/bib/b14189623" target="_blank" rel="noopener"><em>Poro Hair &amp; Beauty Culture</em></a> (1922), and <a href="https://www.nypl.org/research/research-catalog/bib/b11676248" target="_blank" rel="noopener"><em>The Madam C. J. Walker Beauty Manual</em></a> ([1928]) instruct practitioners in hair pressing. <a href="https://www.nypl.org/research/research-catalog/bib/b16846958" target="_blank" rel="noopener">The <em>Chemical Hair Straightening Workbook</em></a> ([200-]) and <a href="https://www.nypl.org/research/research-catalog/bib/b13931746" target="_blank" rel="noopener">Tulani Kinard’s <em>No Lye!</em></a> (1997) address and critique relaxers; and <a href="https://www.nypl.org/research/research-catalog/bib/b14923590" target="_blank" rel="noopener">Taliah Waajid’s <em>Hairitage Braid &amp; Weave Masterpieces</em></a> ([1994]) examines structural architecture for fabrication.</p></li>
+   <li><h3>2. Trade periodicals and clipping files</h3><p><a href="https://www.nypl.org/research/research-catalog/bib/b11902755" target="_blank" rel="noopener"><em>Beauty Trade</em></a>, <a href="https://www.nypl.org/research/research-catalog/bib/b11815445" target="_blank" rel="noopener"><em>ShopTalk</em></a>, and <a href="https://www.nypl.org/research/research-catalog/bib/b16089561" target="_blank" rel="noopener"><em>The Madam C. J. Walker Year Book</em></a> document industry standards and hair-care methodologies. I read the <a href="https://www.nypl.org/research/research-catalog/bib/b16315058" target="_blank" rel="noopener">Beauty Culture</a> and <a href="https://www.nypl.org/research/research-catalog/bib/b20949324" target="_blank" rel="noopener">Hairdressing clipping files’</a> discourse on propriety and authenticity against practitioners’ own accounts, asking how much say beauticians have in that conversation, and on what evidence.</p></li>
+   <li><h3>3. Business and professional records</h3><p><a href="https://www.nypl.org/research/research-catalog/bib/b16027591" target="_blank" rel="noopener">The Bettie Esther Parham collection</a> and the <a href="https://www.nypl.org/research/research-catalog/bib/b22260181" target="_blank" rel="noopener">New York State Beauty Culturalists Association files</a> document how the profession organized training and defined the formal rubric for skill. <a href="https://www.nypl.org/research/research-catalog/bib/b11375795" target="_blank" rel="noopener">Parham’s advertisements</a> (1964–1977) market appearance; I will compare them as visual culture of the technologies of “passing” within dominant and subaltern aesthetic standards.</p></li>
+   <li><h3>4. Photographs and film</h3><p>The Beauty Culture photographs, <a href="https://www.nypl.org/research/research-catalog/bib/b11487670" target="_blank" rel="noopener">Rose Morgan portraits</a>, <a href="https://catalog.nypl.org/record=b19320733" target="_blank" rel="noopener">Parham’s scrapbooks</a>, <a href="https://catalog.nypl.org/record=b11252904" target="_blank" rel="noopener"><em>Turnabout: Braided Hair Care</em></a> (1980), and <a href="https://www.nypl.org/research/research-catalog/bib/b22160229" target="_blank" rel="noopener"><em>Two Dollars and a Dream</em></a> (1987) serve as historical references and media for the collage method, which I overlay with the hands, tools, and procedures behind each style to place beauty work in disciplinary relation to the sciences.</p></li>
+  </ol>
+  <div class="figs wide">
+   <figure class="fg"><button class="zoom" data-src="img/005-023.jpg" data-cap="Fig. 11. Relaxer cream combed through the hair. Image from “Safety First When Applying a Hair Relaxer,” A Diva’s Hidden Hair, March 21, 2023, https://www.adivashiddenhair.com/safety-first-when-applying-a-hair-relaxer/."><img src="img/005-023.jpg" alt="Close-up of relaxer cream being applied to hair with a comb" loading="lazy"></button><figcaption>Fig. 11</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/005-024.jpg" data-cap="Fig. 13. “Top Yourself Off.” Mail-order advertisement for Star-Glow wigs in Elura and Kanekalon fibers, Chicago, ca. early 1970s."><img src="img/005-024.jpg" alt="Vintage wig advertisement titled Top Yourself Off" loading="lazy"></button><figcaption>Fig. 13</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/fig12-lace.jpg" data-cap="Fig. 12. Trimming the lace of a lace-front wig at the hairline. Video still."><img src="img/fig12-lace.jpg" alt="Tweezers lifting the lace of a lace-front wig at the hairline" loading="lazy"></button><figcaption>Fig. 12</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/006-029.jpg" data-cap="Fig. 14. Charles “Teenie” Harris, Three beauticians, including Ida Neale in center, and Lillian G. Allen on right, styling three women’s hair in beauty salon with small round mirrors and “no smoking” sign, ca. 1938–40. Black-and-white Agfa safety film, 4 × 5 in. Carnegie Museum of Art, Pittsburgh, Heinz Family Fund, 2001.35.13753. © Carnegie Museum of Art."><img src="img/006-029.jpg" alt="Historic photograph of a beauty school or salon floor with stylists at work" loading="lazy"></button><figcaption>Fig. 14</figcaption></figure>
+  </div>
+  <h3>Foreign languages</h3>
+  <p>The project’s core sources are in English; no foreign language is required.</p>
+
+  <h2 id="program">Place in my research and writing program</h2>
+  <p>I study Black expressive cultures as technologies and create digital forms that put that knowledge into practice. I developed this critical-making methodology as a <a href="https://mith.umd.edu/people/katelin-ten/" target="_blank" rel="noopener">Computational Arts and Humanities fellow</a> with the <a href="https://aadhum.umd.edu/" target="_blank" rel="noopener">African American Digital and Experimental Humanities Initiative (AADHum)</a> at the University of Maryland, where I asked humanities questions about digital technologies and used technological methods in humanistic inquiry.<sup><a href="#n10" id="r10">10</a></sup> <a href="https://katelinten.notion.site/Digital-storytelling-Kit-17b1fc93dad38093b5b4f0500546aa88" target="_blank" rel="noopener">My Digital Storytelling Kit</a> (2024) formalizes this approach.</p>
+  <p>This project extends that critical-creative practice. My study of “CP time” treats Black temporality as a cultural algorithm, which I built into the <a href="https://katelinten.github.io/CPTimeReviewed/" target="_blank" rel="noopener">CP Time Clock</a>. My 2025 module, <a href="https://katelinten.notion.site/black-techno-science-s-protoype?pvs=74" target="_blank" rel="noopener">The Black Technosciences</a>, follows computational logic through braiding, sewing, quilting, and weaving. Bringing this methodology into the beauty salon and the archive anchors my research program at the intersection of history of technology, digital studies, and literary theory across the arts and letters of the African diaspora.</p>
+
+  <h2 id="significance">Significance</h2>
+  <p>Historians of beauty culture foreground the beauty shop as an engine of Black entrepreneurship, civic life, political organizing, and vocational mobility.<sup><a href="#n11" id="r11">11</a></sup> Ethnographers document the salon as a dialogic space where women and stylists negotiate hair care, femininity, and respectability politics.<sup><a href="#n12" id="r12">12</a></sup> Scholars of science and technology expanded what counts as technology to include the Black vernacular tradition, the mathematics of diasporic design, and ways of knowing beyond disciplinary boundaries.<sup><a href="#n13" id="r13">13</a></sup> This project engages all three to conceptualize Black beauty work as augmentation, art, and science at once.</p>
+  <div class="figs">
+   <figure class="fg"><button class="zoom" data-src="img/006-030.jpg" data-cap="Fig. 15. Lorna Simpson, Time, 2020. Collage on paper, 17 × 16 in. © Lorna Simpson. Courtesy of the artist and Hauser &amp; Wirth."><img src="img/006-030.jpg" alt="Collage: archival portrait with an upswept hairstyle rendered in blue ink" loading="lazy"></button><figcaption>Fig. 15</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/fig16-lace.jpg" data-cap="Fig. 16. “Lesson 23: Installing the Lace.” Still from an online wig-installation course."><img src="img/fig16-lace.jpg" alt="Close-up of pink lace from a lace-front wig laid at the forehead hairline" loading="lazy"></button><figcaption>Fig. 16</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/007-035.jpg" data-cap="Fig. 18. Marjorie S. Joyner, “Permanent Waving Machine,” U.S. Patent 1,693,515, filed May 16, 1928, issued November 27, 1928, figs. 1–2."><img src="img/007-035.jpg" alt="1928 patent drawing of a permanent waving machine" loading="lazy"></button><figcaption>Fig. 18</figcaption></figure>
+  </div>
+  <p>Naming beauty work as technoscientific practice places it in the history of science and technology and gives the debates over Black women’s hair, from straightening to lace fronts, a new vocabulary, one that sees each design as an intervention in the visual politics of the body.</p>
+  <p>Beauticians prove that knowledge moves between art and technology in both directions. The scientific atlas treats art-making and digital storytelling as experimental scholarship: reverse-engineering a press-and-curl, diagramming a relaxer breakdown, or fabricating a lace front [re]produces that technological knowledge. The atlas teaches thermodynamics, chemistry, and mechanical engineering concepts through Schomburg’s collections of hair and beauty artifacts.<sup><a href="#n14" id="r14">14</a></sup></p>
+  <p>Beauticians worked with heat, chemistry, and fabrication long before anyone called their work engineering. The Schomburg Center records beauticians’ work not as raw material awaiting scientific discovery but as technoscientific knowledge already in practice.</p>
+
+  <h2 id="outcomes">Final objectives and expected outcomes</h2>
+  <p>This project recovers the beautician’s practice as a critical body of knowledge about Black hair and its behavior through three outcomes.</p>
+  <div class="out">
+   <div><b>First · critical essay</b>“Black Beauticians Are Cultural Engineers,” submitted to <em>Callaloo</em>, will explore how Black beauticians generate technoscientific knowledge, analyze the disciplinary logic that categorized beauty work, and trace how that classification shapes today’s debates about Black hair.</div>
+   <div><b>Second · scientific atlas</b>I will create “The Material Science of Black Beauty”, a scientific atlas of the instruments, transformations, and design principles of Black beauty practice, crafting technical diagrams, problem sets, and interactive and tactile pages into an immersive webpage that doubles as a working prototype for an artist book.</div>
+   <div><b>Third · exhibition proposal</b>In the final month, I will draft a proposal for a public exhibition built from the atlas, “Black Beauty and the Engineering of Matter”.</div>
+  </div>
+  <div class="figs">
+   <figure class="fg"><button class="zoom" data-src="img/007-036.jpg" data-cap="Fig. 17. Advertisement for Ultra Sheen permanent (“The permanent that has everything”), Johnson Products Company, ca. 1960s, repeated in a grid."><img src="img/007-036.jpg" alt="Repeated grid of a vintage Ultra Sheen advertisement on pink" loading="lazy"></button><figcaption>Fig. 17</figcaption></figure>
+   <figure class="fg"><button class="zoom" data-src="img/007-037.jpg" data-cap="Fig. 19. Lorna Simpson, Loose Time In That Abyss, 2020. Collage on paper, 19 1/4 × 15 1/4 in. © Lorna Simpson. Courtesy of the artist and Hauser &amp; Wirth."><img src="img/007-037.jpg" alt="Collage pair: archival profile portraits with hair rendered as blue star charts" loading="lazy"></button><figcaption>Fig. 19</figcaption></figure>
+  </div>
+  <p>Through Black women’s engagement with matter, fabrication, and experimentation, this project challenges epistemic habits, tells the story of Black diasporic beauty, and offers a new way of seeing technology itself.</p>
+
+  <aside class="notes" aria-label="Notes">
+   <h3>Notes</h3>
+   <ol>
+    <li id="n1">Moriah James, “Sizzle,” National Museum of African American History and Culture, January 10, 2019, <a href="https://nmaahc.si.edu/explore/stories/sizzle">https://nmaahc.si.edu/explore/stories/sizzle</a>; A’Lelia Bundles, <em>On Her Own Ground: The Life and Times of Madam C. J. Walker</em> (Scribner, 2001). <a href="#r1" aria-label="Back to text">↩</a></li>
+    <li id="n2">Ernie Smith, “How’s Your Soldering Technique?,” <em>Tedium</em>, January 25, 2018, <a href="https://tedium.co/2018/01/25/soldering-technology-history/">https://tedium.co/2018/01/25/soldering-technology-history/</a>; “American Electrical Heater Company,” Philbrook Museum of Art, accessed November 30, 2026, <a href="https://philbrook.emuseum.com/people/112/american-electrical-heater-company">https://philbrook.emuseum.com/people/112/american-electrical-heater-company</a>. <a href="#r2" aria-label="Back to text">↩</a></li>
+    <li id="n3">On aesthetic alteration read as racial betrayal, see Jordan Talia McDonald, “Cutting Off Your Nose to Spite Your Race? Rhinoplasty, Race, and the Black Celebrity Nose,” The New Body Thought Lab, lecture 1, posted October 12, 2025, by East Coast Lit(erary) Thought, YouTube, [length], <a href="https://youtu.be/ysEzDcfPA7k">https://youtu.be/ysEzDcfPA7k</a>. <a href="#r3" aria-label="Back to text">↩</a></li>
+    <li id="n4">This framing is indebted to Marisa Parham’s seminar pairing passing narratives with virtual embodiment; see Marisa Parham, “Virtuality/Embodiment” (course description, ENGL 456/BLST 441/FAMS 451, Amherst College, Spring 2013), <a href="https://www.amherst.edu/academiclife/departments/courses/1213S/ENGL/ENGL-456-1213S">https://www.amherst.edu/academiclife/departments/courses/1213S/ENGL/ENGL-456-1213S</a>. <a href="#r4" aria-label="Back to text">↩</a></li>
+    <li id="n5">See N. Katherine Hayles, <em>How We Became Posthuman: Virtual Bodies in Cybernetics, Literature, and Informatics</em> (University of Chicago Press, 1999); Zakiyyah Iman Jackson, <em>Becoming Human: Matter and Meaning in an Antiblack World</em> (New York University Press, 2020) <a href="#r5" aria-label="Back to text">↩</a></li>
+    <li id="n6">See Elaine K. Ginsberg, ed., <em>Passing and the Fictions of Identity</em> (Duke University Press, 1996); Nella Larsen, <em>Passing</em> (Alfred A. Knopf, 1929); Allyson Hobbs, <em>A Chosen Exile: A History of Racial Passing in American Life</em> (Harvard University Press, 2014); Gayle Wald, <em>Crossing the Line: Racial Passing in Twentieth-Century U.S. Literature and Culture</em> (Duke University Press, 2000). <a href="#r6" aria-label="Back to text">↩</a></li>
+    <li id="n7">CROWN Coalition, “The Official CROWN Act,” accessed November 30, 2026, <a href="https://www.thecrownact.com/">https://www.thecrownact.com/</a>; CROWN Act, S.B. 188, 2019 Cal. Stat. ch. 58. <a href="#r7" aria-label="Back to text">↩</a></li>
+    <li id="n8">See Elizabeth Alexander, “Galaxies Unto Themselves: Lorna Simpson’s Collages of Black Women’s Hair,” <em>Literary Hub</em>, June 6, 2018, <a href="https://lithub.com/galaxies-unto-themselves-lorna-simpsons-collages-of-black-womens-hair/">https://lithub.com/galaxies-unto-themselves-lorna-simpsons-collages-of-black-womens-hair/</a>; Hannah Giorgis, “Lorna Simpson Maps the Complex Galaxies of Black Women’s Hair,” <em>Atlantic</em>, June 10, 2018, <a href="https://www.theatlantic.com/entertainment/archive/2018/06/lorna-simpson-maps-the-complex-galaxies-of-black-womens-hair/561245/">https://www.theatlantic.com/entertainment/archive/2018/06/lorna-simpson-maps-the-complex-galaxies-of-black-womens-hair/561245/</a>; Doreen St. Félix, “The Mysterious Darknesses of Lorna Simpson’s Paintings,” <em>New Yorker</em>, May 14, 2019, <a href="https://www.newyorker.com/culture/culture-desk/the-mysterious-darknesses-of-lorna-simpsons-paintings">https://www.newyorker.com/culture/culture-desk/the-mysterious-darknesses-of-lorna-simpsons-paintings</a>. <a href="#r8" aria-label="Back to text">↩</a></li>
+    <li id="n9">Saidiya Hartman, “Venus in Two Acts,” <em>Small Axe</em> 12, no. 2 (2008): 11; Saidiya Hartman, <em>Wayward Lives, Beautiful Experiments: Intimate Histories of Riotous Black Girls, Troublesome Women, and Queer Radicals</em> (W. W. Norton, 2019); Daniela K. Rosner, <em>Critical Fabulations: Reworking the Methods and Margins of Design</em> (MIT Press, 2018). <a href="#r9" aria-label="Back to text">↩</a></li>
+    <li id="n10">On AADHum’s critical-making approach, see Marisa Parham, “As the Wheels Turn . . . AADHum Rolls Along,” African American Digital &amp; Experimental Humanities, University of Maryland, October 29, 2023, <a href="https://aadhum.umd.edu/news/summarizing-aadhum/">https://aadhum.umd.edu/news/summarizing-aadhum/</a>. <a href="#r10" aria-label="Back to text">↩</a></li>
+    <li id="n11">See Tiffany M. Gill, <em>Beauty Shop Politics: African American Women’s Activism in the Beauty Industry</em> (University of Illinois Press, 2010); Julie A. Willett, <em>Permanent Waves: The Making of the American Beauty Shop</em> (New York University Press, 2000); Kathy Peiss, <em>Hope in a Jar: The Making of America’s Beauty Culture</em> (Metropolitan Books, 1998); Noliwe M. Rooks, <em>Hair Raising: Beauty, Culture, and African American Women</em> (Rutgers University Press, 1996). <a href="#r11" aria-label="Back to text">↩</a></li>
+    <li id="n12">See Ingrid Banks, <em>Hair Matters: Beauty, Power, and Black Women’s Consciousness</em> (New York University Press, 2000); Lanita Jacobs-Huey, <em>From the Kitchen to the Parlor: Language and Becoming in African American Women’s Hair Care</em> (Oxford University Press, 2006). <a href="#r12" aria-label="Back to text">↩</a></li>
+    <li id="n13">On the Black vernacular, see Rayvon Fouché, “Say It Loud, I’m Black and I’m Proud: African Americans, American Artifactual Culture, and Black Vernacular Technological Creativity,” <em>American Quarterly</em> 58, no. 3 (2006): 639–61; on diasporic design, Ron Eglash, <em>African Fractals: Modern Computing and Indigenous Design</em> (Rutgers University Press, 1999); on knowledge beyond disciplines, Katherine McKittrick, <em>Dear Science and Other Stories</em> (Duke University Press, 2021). <a href="#r13" aria-label="Back to text">↩</a></li>
+    <li id="n14">Clarence R. Robbins, <em>Chemical and Physical Behavior of Human Hair</em>, 5th ed. (Springer, 2012); Michael Lachney et al., “‘A Voice to Talk About It’: Cosmetologists as STEM Experts in Educational Technology Design and Implementation,” <em>European Journal of Open, Distance and E-Learning</em> 22, no. 2 (2019): 41–55, <a href="https://doi.org/10.2478/eurodl-2019-0009">https://doi.org/10.2478/eurodl-2019-0009</a>; Holly Okonkwo et al., “Styling STEM: How African American Women Cosmetologists Can Help to Reimagine STEM Education,” <em>International Journal of Gender, Science and Technology</em> 15, no. 1 (2023), <a href="https://genderandset.open.ac.uk/index.php/genderandset/article/view/1116">https://genderandset.open.ac.uk/index.php/genderandset/article/view/1116</a>; Sheryl Tucker de Vazquez, “Black Hair as Architecture: Embodied Spatial Intelligence,” <em>Technology|Architecture + Design</em> 10, no. 1 (2026): 98–114. <a href="#r14" aria-label="Back to text">↩</a></li>
+   </ol>
+  </aside>
+  <section class="notes lof" aria-labelledby="lofh"><h3 id="lofh">List of figures</h3><ol class="figlist">
+    <li id="fig1" value="1">Composite of patent drawings rendered as a blueprint: an American Beauty electric soldering iron; Walter Sammons’s pressing comb with thermometer (U.S. Patent 1,362,823, 1920); Marjorie S. Joyner’s permanent waving machine (U.S. Patent 1,693,515, 1928); and hair-weaving and extension patent drawings. Made by Katelin Ten.</li>
+    <li id="fig2" value="2">Hands pressing hair with a heated comb. Still from <em>Hairdressing</em>, British Pathé, 1948 (also cataloged on British Pathé’s Vintage Fashions channel as <em>African Beauty in 1948: Women Straightening Their Hair</em>). Courtesy of British Pathé.</li>
+    <li id="fig3" value="3">“American Beauty Makes Perfect Soldered Connections for Sylvania Radio and Television Sets.” Advertisement, American Electrical Heater Company, Detroit, ca. late 1940s–1950s.</li>
+    <li id="fig4" value="4">“Comb Pressing,” chapter 16, “Hair Pressing,” p. 145, in <em>Madam C. J. Walker Beauty Manual</em> (Indianapolis: Madam C. J. Walker Manufacturing Co., ca. 1925–28). National Museum of African American History and Culture, 2013.153.1, gift of A’Lelia Bundles / Madam Walker Family Archives.</li>
+    <li id="fig5" value="5">“Cover Style: ‘The Cheek Curl,’” by Holly Goodson, Los Angeles. <em>Beauty Trade</em>, June 1963, 12–13.</li>
+    <li id="fig6" value="6">Lorna Simpson, <em>Lyra night sky styled in NYC</em>, 2020. Collage on paper, 17 15/16 × 13 11/16 in. © Lorna Simpson. Courtesy of the artist and Hauser &amp; Wirth.</li>
+    <li id="fig7" value="7">“‘American Beauty’ Electric Soldering Iron.” Advertisement, American Electrical Heater Company, Detroit, ca. 1922–23.</li>
+    <li id="fig8" value="8">Walter Sammons, “Comb,” U.S. Patent 1,362,823, filed April 9, 1920, issued December 21, 1920, figs. 1–4.</li>
+    <li id="fig9" value="9">Beauty culture students at work with a marcel iron and a hood dryer, ca. 1930s. the Bordentown School, New Jersey.</li>
+    <li id="fig10" value="10">Cornrows paired with an Afro by California’s “Soul Scissors” salon. Magazine clipping, ca. 1970s.</li>
+    <li id="fig11" value="11">Relaxer cream combed through the hair. Image from “Safety First When Applying a Hair Relaxer,” <em>A Diva’s Hidden Hair</em>, March 21, 2023, <a href="https://www.adivashiddenhair.com/safety-first-when-applying-a-hair-relaxer/" target="_blank" rel="noopener">https://www.adivashiddenhair.com/safety-first-when-applying-a-hair-relaxer/</a>.</li>
+    <li id="fig12" value="12">Trimming the lace of a lace-front wig at the hairline. Video still.</li>
+    <li id="fig13" value="13">“Top Yourself Off.” Mail-order advertisement for Star-Glow wigs in Elura and Kanekalon fibers, Chicago, ca. early 1970s.</li>
+    <li id="fig14" value="14">Charles “Teenie” Harris, <em>Three beauticians, including Ida Neale in center, and Lillian G. Allen on right, styling three women’s hair in beauty salon with small round mirrors and “no smoking” sign</em>, ca. 1938–40. Black-and-white Agfa safety film, 4 × 5 in. Carnegie Museum of Art, Pittsburgh, Heinz Family Fund, 2001.35.13753. © Carnegie Museum of Art.</li>
+    <li id="fig15" value="15">Lorna Simpson, <em>Time</em>, 2020. Collage on paper, 17 × 16 in. © Lorna Simpson. Courtesy of the artist and Hauser &amp; Wirth.</li>
+    <li id="fig16" value="16">“Lesson 23: Installing the Lace.” Still from an online wig-installation course.</li>
+    <li id="fig17" value="17">Advertisement for Ultra Sheen permanent (“The permanent that has everything”), Johnson Products Company, ca. 1960s, repeated in a grid.</li>
+    <li id="fig18" value="18">Marjorie S. Joyner, “Permanent Waving Machine,” U.S. Patent 1,693,515, filed May 16, 1928, issued November 27, 1928, figs. 1–2.</li>
+    <li id="fig19" value="19">Lorna Simpson, <em>Loose Time In That Abyss</em>, 2020. Collage on paper, 19 1/4 × 15 1/4 in. © Lorna Simpson. Courtesy of the artist and Hauser &amp; Wirth.</li>
+  </ol></section>
+ </article>
+ </div>
+ <img src="img/frame-bottom.jpg" alt="Border: archival photograph of a sewing class, students hand-stitching beside a sewing machine and a dress form" width="1068" height="214">
+ </div>
+</section>
+
+<section class="band bp" id="how-i-read-it" aria-labelledby="hir">
+ <div class="wrap">
+  <div class="sheethead">
+   <div>
+    <h2 id="hir">The Beauty Archive</h2>
+    <div class="kick">How I read it, and what it becomes: six kinds of source, five kinds of evidence, three outcomes.</div>
+   </div>
+   <p>Following the interdisciplinary habits of Black Study, I read across media and fields to recover knowledge that any one discipline might miss. Through contextualization, formal analysis, and theoretical distillation, I attend to the technical and cultural mechanisms of Black hairstyling. I read each source for one or more of five kinds of evidence, each with its own method.</p>
+  </div>
+  <div class="cols">
+   <div>
+    <div class="colh"><i>1</i>What I read</div>
+    <div class="box"><h4>01 Manuals + instructional texts</h4><ul>
+     <li>Mrs. B. S. Lynk, <a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b10010062" target="_blank" rel="noopener"><em>A Complete Course in Hair Straightening and Beauty Culture</em></a> (1919) <span class="cn">Sc Rare C 81-34</span></li>
+     <li>Poro College, <a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b14189623" target="_blank" rel="noopener"><em>Poro Hair &amp; Beauty Culture</em></a> (1922) <span class="cn">Sc D 99-1174</span></li>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b11676248" target="_blank" rel="noopener"><em>The Madam C. J. Walker Beauty Manual</em></a> ([1928?]) <span class="cn">Sc Rare 646-M</span></li>
+     <li>Gertrude Thomas, <a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b11676427" target="_blank" rel="noopener"><em>Modern Textbook of Cosmetology</em></a> (1948), a course on “the scientific fundamentals of beauty culture” <span class="cn">Sc 646-T</span></li>
+     <li>Taliah Waajid, <a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b14923590" target="_blank" rel="noopener"><em>Hairitage Braid &amp; Weave Masterpieces</em></a> ([1994]) <span class="cn">Sc F 03-286</span></li></ul></div>
+    <div class="box"><h4>02 Trade periodicals + clipping files</h4><ul>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b11902755" target="_blank" rel="noopener"><em>Beauty Trade</em></a> <span class="cn">Sc 646.05-B</span></li>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b11815445" target="_blank" rel="noopener"><em>ShopTalk</em></a> <span class="cn">Sc Ser.-M .S457</span></li>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b16089561" target="_blank" rel="noopener"><em>The Madam C. J. Walker Year Book</em></a> <span class="cn">Sc Ser.-L .M218</span></li>
+     <li>Beauty culture and Hairdressing clipping files <span class="cn">Sc VF: Part 3</span></li></ul></div>
+    <div class="box"><h4>03 Business + professional records</h4><ul>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b16027591" target="_blank" rel="noopener">Bettie Esther Parham collection</a>, 1945–1981 <span class="cn">Sc MG 496</span></li>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b22260181" target="_blank" rel="noopener">New York State Beauty Culturalists Association files</a> (Maude Gadsen) <span class="cn">Sc MG 544</span></li>
+     <li><em>Madam C. J. Walker’s Beauty Book</em> ([1926?]) <span class="cn">Sc Rare+ C 94-3</span></li>
+     <li>“Natural Hair Wigs” advertisement (1918–1922)</li></ul></div>
+    <div class="box"><h4>04 Photographs + film</h4><ul>
+     <li>Beauty culture photograph collection ([193-]–[198-]) <span class="cn">Sc Photo Beauty Culture</span></li>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b11487670" target="_blank" rel="noopener">Rose Morgan portrait collection</a> <span class="cn">Sc Photo Morgan, Rose</span></li>
+     <li><a class="sl" href="https://catalog.nypl.org/record=b19320733" target="_blank" rel="noopener">Bettie Esther Parham scrapbooks</a> <span class="cn">Sc Photo Bettie Esther Parham Scrapbooks</span></li>
+     <li><a class="sl" href="https://www.nypl.org/research/research-catalog/bib/b22160229" target="_blank" rel="noopener"><em>Two Dollars and a Dream</em></a> (1987) <span class="cn">Sc Visual VRA-1112</span></li>
+     <li><a class="sl" href="https://catalog.nypl.org/record=b11252904" target="_blank" rel="noopener"><em>Turnabout: Braided Hair Care</em></a> (1980) <span class="cn">Sc Visual VRB-214</span></li></ul></div>
+    <div class="box"><h4>05 Patents</h4><ul>
+     <li class="cn" style="white-space:normal">searched at the NYPL’s Patent and Trademark Resource Center</li>
+     <li>Pressing combs · Marcel and permanent-waving tools · Chemical straighteners · Electric soldering irons · Lace-front wigs</li></ul></div>
+    <div class="box"><h4>06 Secondary scholarship</h4><ul>
+     <li>Julia Kirk Blackwelder, <em>Styling Jim Crow</em> (2003) <span class="cn">Sc E 03-891</span></li>
+     <li>Tiffany M. Gill, <em>Beauty Shop Politics</em> (2010) <span class="cn">Sc D 14-1081</span></li>
+     <li>Lanita Jacobs-Huey, <em>From the Kitchen to the Parlor</em> (2006) <span class="cn">Sc E 06-823</span></li>
+     <li>Noliwe M. Rooks, <em>Hair Raising</em> (1996) <span class="cn">Sc D 97-491</span></li>
+     <li>Susannah Walker, <em>Style &amp; Status</em> (2007) <span class="cn">Sc E 07-344</span></li></ul></div>
+   </div>
+   <div>
+    <div class="colh"><i>2</i>How I read it</div>
+    <div class="eras">Three eras · heat styling · chemical relaxers · sew-ins + lace fronts</div>
+    <div class="box"><h4>01 Language + material history <span class="tag">Essay</span></h4>
+     <p class="qq">How did beauticians describe their work and teach others to use their tools?</p>
+     <p class="m">Method · close reading · media archaeology</p>
+     <p>I read sensory language and instructional verbs as design logic.</p></div>
+    <div class="box"><h4>02 Cultural meaning <span class="tag">Essay</span></h4>
+     <p class="qq">What did the work mean, and who argued over its authenticity?</p>
+     <p class="m">Method · cultural interpretation · historical context</p>
+     <p>I set practitioners’ narratives against period discourse on propriety and authenticity.</p></div>
+    <div class="box"><h4>03 The science of each technique <span class="tag d">Atlas</span></h4>
+     <p class="qq">How does it work?</p>
+     <p class="m">Method · scientific analysis · reverse engineering · diagramming · critical making</p>
+     <p>I reverse-engineer the materiality underlying each technique: a press-and-curl, a relaxer breakdown, a lace front.</p></div>
+    <div class="box"><h4>04 How practitioners and salons were pictured <span class="tag d">Atlas</span><span class="tag">Essay</span></h4>
+     <p class="qq">How do images represent the beautician’s skill?</p>
+     <p class="m">Method · collage (after Lorna Simpson) · visual citation</p>
+     <p>Following Simpson’s hair collage practice, I overlay archival photographs with technical annotations, diagrams, and hypertext as a mode of visual citation.</p></div>
+    <div class="box"><h4>05 How technical knowledge entered the record <span class="tag">Essay</span><span class="tag d">Atlas</span></h4>
+     <p class="qq">What got recorded, and what was left out?</p>
+     <p class="m">Method · taxonomic analysis · critical fabulation</p>
+     <p>Thomas’s <em>Modern Textbook of Cosmetology</em> (1948) defines its subject as “the scientific fundamentals of beauty culture,” yet the catalog classifies it under domestic arts (Sc 646-T). I center such taxonomic discrepancies, and use critical fabulation for the atlas’s speculative reconstruction.</p></div>
+    <p class="loop">↺ What the archive leaves out returns me to the language of the first stage, and the circuit begins again.</p>
+   </div>
+   <div>
+    <div class="colh"><i>3</i>What it becomes</div>
+    <div class="box big"><h4>Critical essay</h4><p><em>Black Beauticians Are Cultural Engineers</em>, for <em>Callaloo</em>: how Black beauticians generate technoscientific knowledge, the disciplinary logic that categorized beauty work, and how that classification shapes today’s debates about Black hair.</p></div>
+    <div class="box big dash"><h4>Scientific atlas</h4><p><em>The Material Science of Black Beauty</em>: the instruments, transformations, and design principles of Black beauty practice, crafted from technical diagrams, problem sets, and interactive and tactile pages into an immersive webpage that doubles as a working prototype for an artist book.</p></div>
+    <div class="box dash"><h4>Final month · exhibition proposal</h4><p>A public exhibition built from the atlas: <em>Black Beauty and the Engineering of Matter</em></p></div>
+   </div>
+  </div>
+  <div class="keyrow">
+   <div class="box key"><h4>Key · reading a call number <span class="cn">e.g. Sc D 99-1174</span></h4>
+    <dl>
+     <dt>Sc</dt><dd>Schomburg Center for Research in Black Culture</dd>
+     <dt>C–G</dt><dd>shelf size class, smaller to larger</dd>
+     <dt>99-1174</dt><dd>year catalogued – accession number</dd>
+     <dt>+</dt><dd>oversize</dd>
+     <dt>646-T</dt><dd>older subject class (646 = personal care) + author initial</dd>
+     <dt>Rare</dt><dd>rare books, Manuscripts, Archives and Rare Books Division</dd>
+     <dt>MG</dt><dd>manuscript group (archival collection)</dd>
+     <dt>Ser.</dt><dd>serial (periodical); -L, -M = size</dd>
+     <dt>VF</dt><dd>vertical file (clippings)</dd>
+     <dt>Photo</dt><dd>Photographs and Prints Division</dd>
+     <dt>Visual</dt><dd>moving image (film, video)</dd>
+    </dl></div>
+   <div>
+    <p class="legend">Essay = solid line · Atlas = dashed line · Dashed loop = return path from the archive to language. In the original sheet, each curve runs from a source group to a method that reads it; group numbers match the archive sheet.</p>
+    <button class="btn zoom" data-src="img/sheet-read-1.jpg">View the original drawn sheet</button>
+    <p class="legend" style="margin-top:18px">Project: Cultural Engineers · Sheet: How I read it · Drawn by K. Ten · Schomburg Center 2026</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band lav" id="timeline" aria-labelledby="coilh">
+ <div class="wrap">
+  <h2 id="coilh">The Residency Coil</h2>
+  <p class="kick">Twelve months at the Schomburg · 84 records in the Beauty Archive · one reading, one essay step, one atlas step each month. One turn of the curl per month, from the root down to the ends.</p>
+  <div class="coilgrid" id="months"><div class="coilimg"><img src="img/coil.jpg" alt="A hand-drawn coil of hair strands spiralling down through twelve numbered turns: orange for heat, green for chemistry, pink for fabrication, blue for verification" width="620" height="2933"></div></div>
+  <p class="end">Month 12 · exhibition proposal<i>Black Beauty and the Engineering of Matter</i></p>
+  <div class="coilfoot">
+   <div>
+    <h3>Deliverables</h3>
+    <ol>
+     <li><b>Critical essay</b>, “Black Beauticians Are Cultural Engineers,” submitted to <em>Callaloo</em>: how beauticians generate technoscientific knowledge, the disciplinary logic that filed beauty work away, and how that shapes today’s hair debates.</li>
+     <li><b>Scientific atlas</b>, <em>The Material Science of Black Beauty</em>: technical diagrams, problem sets, and interactive and tactile pages, built as an immersive webpage that doubles as a working artist-book prototype.</li>
+     <li><b>Exhibition proposal</b>, <em>Black Beauty and the Engineering of Matter</em>, drafted in the final month from the atlas.</li>
+    </ol>
+    <div class="phases">
+     <span class="ph" style="--c:var(--heat)">Heat · months 1–3</span><span class="ph" style="--c:var(--chem)">Chemistry · months 4–6</span><span class="ph" style="--c:var(--fab)">Fabrication · months 7–9</span><span class="ph" style="--c:var(--ver)">Verification · months 10–12</span>
+    </div>
+   </div>
+   <div>
+    <h3>Atlas page types</h3>
+    <dl>
+     <dt><span class="pt">Storyboard</span></dt><dd>Plan for how each page is made, before making it</dd>
+     <dt><span class="pt">Plate</span></dt><dd>Diagrammatic plate of a tool or technique</dd>
+     <dt><span class="pt">Problem set</span></dt><dd>Worked problems on the science</dd>
+     <dt><span class="pt">Interactive</span></dt><dd>A page the reader operates</dd>
+     <dt><span class="pt">Tactile</span></dt><dd>Samples to touch: strands, fibers, fabric</dd>
+     <dt><span class="pt">Book</span></dt><dd>Clearances, layout, webpage and book prototype</dd>
+     <dt><span class="pt">Exhibition</span></dt><dd>Proposal for the public exhibition</dd>
+    </dl>
+    <p style="margin-top:18px"><button class="btn zoom" data-src="img/sheet-coil.jpg">View the original drawn sheet</button></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band bib" id="bibliography">
+ <div class="doc">
+  <h2>Bibliography</h2>
+  <details open><summary>Archival collections, Schomburg Center for Research in Black Culture, The New York Public Library</summary><ul>
+   <li>Beauty Culture. Photograph collection, ca. 1930–1989. Sc Photo Beauty Culture. Photographs and Prints Division.</li>
+   <li>Beauty Culture. Clipping file. [Dates]. [Call no.]. Jean Blackwell Hutson Research and Reference Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b16315058" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Hairdressing. Clipping file. [Dates]. [Call no.]. Jean Blackwell Hutson Research and Reference Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b20949324" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Morgan, Rose. Rose Morgan portrait collection, ca. 1940–1961. Sc Photo Morgan, Rose. Photographs and Prints Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b11487670" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>New York State Beauty Culturalists Association. Executive Secretary’s files (Maude Gadsen), 1941–1992. Sc MG 544. Manuscripts, Archives and Rare Books Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b22260181" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Parham, Bettie Esther. Bettie Esther Parham collection, 1945–1981. Sc MG 496. Manuscripts, Archives and Rare Books Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b16027591" target="_blank" rel="noopener">NYPL catalog ↗</a></li></ul></details>
+  <details><summary>Printed primary sources, Schomburg Center</summary><ul>
+   <li><em>Beauty Trade</em>. [Publisher, dates]. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b11902755" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li><em>Chemical Hair Straightening Workbook</em>. [Publisher], [200-]. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b16846958" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Kinard, Tulani. <em>No Lye! The African American Woman’s Guide to Natural Hair Care</em>. New York: St. Martin’s Griffin, 1997. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b13931746" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Lynk, Mrs. B. S. <em>A Complete Course in Hair Straightening and Beauty Culture</em>. Memphis: 20th Century Art Co., 1919. Sc Rare C 81-34. Manuscripts, Archives and Rare Books Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b10010062" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li><em>The Madam C. J. Walker Beauty Manual</em>. [Indianapolis: Madam C. J. Walker Manufacturing Co., 1928]. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b11676248" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li><em>The Madam C. J. Walker Year Book</em>. [Publisher, dates]. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b16089561" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Poro College. <em>Poro Hair &amp; Beauty Culture</em>. St. Louis: Poro College, 1922. Sc D 99-1174. Jean Blackwell Hutson Research and Reference Division. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b14189623" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li><em>ShopTalk</em>. [Publisher, dates]. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b11815445" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Thomas, Gertrude. <em>Modern Textbook of Cosmetology</em>. [City: Publisher], 1948. Sc 646-T. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b11676427" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li>Waajid, Taliah. <em>Hairitage Braid &amp; Weave Masterpieces</em>. [City: Publisher, 1994]. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b14923590" target="_blank" rel="noopener">NYPL catalog ↗</a></li></ul></details>
+  <details><summary>Film</summary><ul>
+   <li>Nelson, Stanley, dir. <em>Two Dollars and a Dream</em>. [Distributor], 1987. [Call no.]. <a class="cat" href="https://www.nypl.org/research/research-catalog/bib/b22160229" target="_blank" rel="noopener">NYPL catalog ↗</a></li>
+   <li><em>Turnabout: Braided Hair Care</em>. [Director or producer]. [Distributor], 1980. [Call no.]. <a class="cat" href="https://catalog.nypl.org/record=b11252904" target="_blank" rel="noopener">NYPL catalog ↗</a></li></ul></details>
+  <details><summary>Secondary sources</summary><ul>
+   <li>Alexander, Elizabeth. “Galaxies Unto Themselves: Lorna Simpson’s Collages of Black Women’s Hair.” <em>Literary Hub</em>, June 6, 2018. <a href="https://lithub.com/galaxies-unto-themselves-lorna-simpsons-collages-of-black-womens-hair/" target="_blank" rel="noopener">https://lithub.com/galaxies-unto-themselves-lorna-simpsons-collages-of-black-womens-hair/</a>.</li>
+   <li>“American Electrical Heater Company.” Philbrook Museum of Art. Accessed November 30, 2026. <a href="https://philbrook.emuseum.com/people/112/american-electrical-heater-company" target="_blank" rel="noopener">https://philbrook.emuseum.com/people/112/american-electrical-heater-company</a>.</li>
+   <li>Banks, Ingrid. <em>Hair Matters: Beauty, Power, and Black Women’s Consciousness</em>. New York: New York University Press, 2000.</li>
+   <li>Bundles, A’Lelia. <em>On Her Own Ground: The Life and Times of Madam C. J. Walker</em>. New York: Scribner, 2001.</li>
+   <li>CROWN Coalition. “The Official CROWN Act.” Accessed November 30, 2026. <a href="https://www.thecrownact.com/" target="_blank" rel="noopener">https://www.thecrownact.com/</a>.</li>
+   <li>Eglash, Ron. <em>African Fractals: Modern Computing and Indigenous Design</em>. New Brunswick, NJ: Rutgers University Press, 1999.</li>
+   <li>Fouché, Rayvon. “Say It Loud, I’m Black and I’m Proud: African Americans, American Artifactual Culture, and Black Vernacular Technological Creativity.” <em>American Quarterly</em> 58, no. 3 (2006): 639–61.</li>
+   <li>Gill, Tiffany M. <em>Beauty Shop Politics: African American Women’s Activism in the Beauty Industry</em>. Urbana: University of Illinois Press, 2010.</li>
+   <li>Ginsberg, Elaine K., ed. <em>Passing and the Fictions of Identity</em>. Durham, NC: Duke University Press, 1996.</li>
+   <li>Giorgis, Hannah. “Lorna Simpson Maps the Complex Galaxies of Black Women’s Hair.” <em>Atlantic</em>, June 10, 2018. <a href="https://www.theatlantic.com/entertainment/archive/2018/06/lorna-simpson-maps-the-complex-galaxies-of-black-womens-hair/561245/" target="_blank" rel="noopener">https://www.theatlantic.com/entertainment/archive/2018/06/lorna-simpson-maps-the-complex-galaxies-of-black-womens-hair/561245/</a>.</li>
+   <li>Hartman, Saidiya. “Venus in Two Acts.” <em>Small Axe</em> 12, no. 2 (2008): 1–14.</li>
+   <li>———. <em>Wayward Lives, Beautiful Experiments: Intimate Histories of Riotous Black Girls, Troublesome Women, and Queer Radicals</em>. New York: W. W. Norton, 2019.</li>
+   <li>Hayles, N. Katherine. <em>How We Became Posthuman: Virtual Bodies in Cybernetics, Literature, and Informatics</em>. Chicago: University of Chicago Press, 1999.</li>
+   <li>Hobbs, Allyson. <em>A Chosen Exile: A History of Racial Passing in American Life</em>. Cambridge, MA: Harvard University Press, 2014.</li>
+   <li>Jackson, Zakiyyah Iman. <em>Becoming Human: Matter and Meaning in an Antiblack World</em>. New York: New York University Press, 2020.</li>
+   <li>Jacobs-Huey, Lanita. <em>From the Kitchen to the Parlor: Language and Becoming in African American Women’s Hair Care</em>. New York: Oxford University Press, 2006.</li>
+   <li>James, Moriah. “Sizzle.” National Museum of African American History and Culture, January 10, 2019. <a href="https://nmaahc.si.edu/explore/stories/sizzle" target="_blank" rel="noopener">https://nmaahc.si.edu/explore/stories/sizzle</a>.</li>
+   <li>Lachney, Michael, William Babbitt, Audrey Bennett, and Ron Eglash. “‘A Voice to Talk About It’: Cosmetologists as STEM Experts in Educational Technology Design and Implementation.” <em>European Journal of Open, Distance and E-Learning</em> 22, no. 2 (2019): 41–55. <a href="https://doi.org/10.2478/eurodl-2019-0009" target="_blank" rel="noopener">https://doi.org/10.2478/eurodl-2019-0009</a>.</li>
+   <li>Larsen, Nella. <em>Passing</em>. New York: Alfred A. Knopf, 1929.</li>
+   <li>McDonald, Jordan Talia. “Cutting Off Your Nose to Spite Your Race? Rhinoplasty, Race, and the Black Celebrity Nose.” The New Body Thought Lab, lecture 1. Posted October 12, 2025, by East Coast Lit(erary) Thought. YouTube, [length]. <a href="https://youtu.be/ysEzDcfPA7k" target="_blank" rel="noopener">https://youtu.be/ysEzDcfPA7k</a>.</li>
+   <li>McKittrick, Katherine. <em>Dear Science and Other Stories</em>. Durham, NC: Duke University Press, 2021.</li>
+   <li>Mercer, Kobena. “Black Hair/Style Politics.” <em>New Formations</em>, no. 3 (Winter 1987): 33–54.</li>
+   <li>Okonkwo, Holly, Michael Lachney, Madison C. Allen Kuyenga, et al. “Styling STEM: How African American Women Cosmetologists Can Help to Reimagine STEM Education.” <em>International Journal of Gender, Science and Technology</em> 15, no. 1 (2023). <a href="https://genderandset.open.ac.uk/index.php/genderandset/article/view/1116" target="_blank" rel="noopener">https://genderandset.open.ac.uk/index.php/genderandset/article/view/1116</a>.</li>
+   <li>Parham, Marisa. “As the Wheels Turn . . . AADHum Rolls Along.” African American Digital &amp; Experimental Humanities, University of Maryland, October 29, 2023. <a href="https://aadhum.umd.edu/news/summarizing-aadhum/" target="_blank" rel="noopener">https://aadhum.umd.edu/news/summarizing-aadhum/</a>.</li>
+   <li>———. “Virtuality/Embodiment.” Course description, ENGL 456/BLST 441/FAMS 451, Amherst College, Spring 2013. <a href="https://www.amherst.edu/academiclife/departments/courses/1213S/ENGL/ENGL-456-1213S" target="_blank" rel="noopener">https://www.amherst.edu/academiclife/departments/courses/1213S/ENGL/ENGL-456-1213S</a>.</li>
+   <li>Peiss, Kathy. <em>Hope in a Jar: The Making of America’s Beauty Culture</em>. New York: Metropolitan Books, 1998.</li>
+   <li>Robbins, Clarence R. <em>Chemical and Physical Behavior of Human Hair</em>. 5th ed. Berlin: Springer, 2012.</li>
+   <li>Rooks, Noliwe M. <em>Hair Raising: Beauty, Culture, and African American Women</em>. New Brunswick, NJ: Rutgers University Press, 1996.</li>
+   <li>Rosner, Daniela K. <em>Critical Fabulations: Reworking the Methods and Margins of Design</em>. Cambridge, MA: MIT Press, 2018.</li>
+   <li>Smith, Ernie. “How’s Your Soldering Technique?” <em>Tedium</em>, January 25, 2018. <a href="https://tedium.co/2018/01/25/soldering-technology-history/" target="_blank" rel="noopener">https://tedium.co/2018/01/25/soldering-technology-history/</a>.</li>
+   <li>St. Félix, Doreen. “The Mysterious Darknesses of Lorna Simpson’s Paintings.” <em>New Yorker</em>, May 14, 2019. <a href="https://www.newyorker.com/culture/culture-desk/the-mysterious-darknesses-of-lorna-simpsons-paintings" target="_blank" rel="noopener">https://www.newyorker.com/culture/culture-desk/the-mysterious-darknesses-of-lorna-simpsons-paintings</a>.</li>
+   <li>Tucker de Vazquez, Sheryl. “Black Hair as Architecture: Embodied Spatial Intelligence.” <em>Technology|Architecture + Design</em> 10, no. 1 (2026): 98–114.</li>
+   <li>Wald, Gayle. <em>Crossing the Line: Racial Passing in Twentieth-Century U.S. Literature and Culture</em>. Durham, NC: Duke University Press, 2000.</li>
+   <li>Willett, Julie A. <em>Permanent Waves: The Making of the American Beauty Shop</em>. New York: New York University Press, 2000.</li></ul></details>
+  <details><summary>Legislation</summary><ul>
+   <li>Creating a Respectful and Open Workplace for Natural Hair (CROWN) Act, S.B. 188, 2019 Cal. Stat. ch. 58.</li></ul></details>
+ </div>
+</section>
+</main>
+
+<footer class="band bp" style="padding-block:28px">
+ <div class="wrap"><span>Project · Cultural Engineers</span><span>Drawn by K. Ten</span><span>Schomburg Center Scholars-in-Residence · 2026</span></div>
+</footer>
+
+<dialog id="lb" aria-label="Enlarged image"><div class="bar"><button class="btn" id="lbx">Close ✕</button></div><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const M=[
+ [1,'heat','Heat',"The Marcel iron vs. the American Electrical Heater Company’s “American Beauty” soldering iron","Outline and introduction",[["Storyboard","Whole-atlas storyboard: page sequence, plate template, and how each page will be made for the webpage and the book"],["Plate","Marcel iron and pressing-comb plate"]]],
+ [2,'heat','Heat',"Lynk’s <em>Complete Course</em> (1919), <em>Poro Hair &amp; Beauty Culture</em> (1922), and the <em>Walker Beauty Manual</em>, read for sensory language and instructional verbs","Draft heat section",[["Problem set","Thermodynamics problem set"],["Interactive","Reverse-engineered press-and-curl the reader operates"]]],
+ [3,'heat','Heat',"<em>Walker Year Book</em> vs. <em>Two Dollars and a Dream</em> (1987)","Revise heat section",[["Tactile","Pressed-strand samples, tested against the procedure log"]],1],
+ [4,'chem','Chemistry',"<em>Chemical Hair Straightening Workbook</em> and <em>No Lye!</em> (1997) vs. <em>Beauty Trade</em> and <em>ShopTalk</em>","Draft chemistry section",[["Storyboard","Chemistry chapter, page by page"],["Plate","Relaxer-breakdown diagram"]]],
+ [5,'chem','Chemistry',"Beauty Culture and Hairdressing clipping files vs. Parham advertisements (1964–1977)","Section on legibility and authentication, after Mercer: what onlookers expect a hairstyle to tell them about race",[["Problem set","Chemistry problem set"],["Interactive","A layered page that shows bonds breaking and re-forming"]]],
+ [6,'chem','Chemistry',"Parham scrapbooks vs. Rose Morgan portraits","Revise chemistry section",[["Tactile","Treated-strand samples"]],2],
+ [7,'fab','Fabrication',"<em>Hairitage Braid &amp; Weave Masterpieces</em> vs. <em>Turnabout: Braided Hair Care</em> (1980)","Draft fabrication section",[["Storyboard","Fabrication chapter, page by page"],["Plate","Sew-in and lace-front architecture, collaged over archival photographs after Lorna Simpson"]]],
+ [8,'fab','Fabrication',"Parham collection vs. New York State Beauty Culturalists Association files, read for how training defined skill","Section on augmentation: thermal tools, chemical formulas, and structural design as extensions of the body",[["Problem set","Braiding problem set"],["Interactive","Braiding simulation"]]],
+ [9,'fab','Fabrication',"Thomas’s <em>Modern Textbook of Cosmetology</em> (1948) vs. its catalog record (Sc 646-T, domestic arts)","Section on the archive’s categories",[["Tactile","Fiber, fabric, and lace-front samples"]],3],
+ [10,'ver','Verification',"Every citation rechecked against its item across the 84 records","Full essay draft",[["Plate","Plates corrected; reconstructions marked as critical fabulation"],["Storyboard","Every finished page checked against its storyboard"]]],
+ [11,'ver','Verification',"Reproduction rights and the people pictured confirmed","Revise essay for <em>Callaloo</em>",[["Book","Image clearances; webpage and book layout"]]],
+ [12,'ver','Verification',"Final review for gaps","Final essay, submitted to <em>Callaloo</em>",[["Book","Atlas webpage and artist-book prototype"],["Exhibition","Draft proposal for <em>Black Beauty and the Engineering of Matter</em>"]]]
+];
+document.getElementById('months').insertAdjacentHTML('beforeend',M.map(([n,k,p,r,e,a,done])=>`<article class="mo"><h3>Month ${String(n).padStart(2,'0')}<span class="ph" style="--c:var(--${k})">${p}</span></h3><dl><dt>Reading</dt><dd>${r}</dd><dt>Essay</dt><dd>${e}</dd><dt>Atlas</dt><dd>${a.map(([t,d])=>`<div><span class="pt">${t}</span>${d}</div>`).join('')}</dd></dl>${done?`<div class="done">Chapter ${done} complete</div>`:''}</article>`).join(''));
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.addEventListener('click',ev=>{const b=ev.target.closest('.zoom');if(!b)return;const im=b.querySelector('img');lbi.src=b.dataset.src;lbi.alt=im?im.alt:b.textContent;document.getElementById('lbc').textContent=b.dataset.cap||'';try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
